@@ -45,10 +45,10 @@ Empirical results demonstrate that LG reduces flowtime by up to 38% over baselin
 If you find this work to be useful in your research, please consider citing:
 
 ```bibtex
-@article{arita2026local,
+@article{arita2025local,
   title={Local Guidance for Configuration-Based Multi-Agent Pathfinding},
   author={Arita, Tomoki and Okumura, Keisuke},
-  journal={Proceedings of the AAAI Conference on Artificial Intelligence},
-  year={2026}
+  journal={arXiv preprint arXiv:2509.xxxxx},
+  year={2025}
 }
 ```
