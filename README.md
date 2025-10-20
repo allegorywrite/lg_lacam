@@ -12,7 +12,7 @@ While global guidance provides coarse, static information about congestion mitig
 LG integrates into the configuration-based MAPF solver LaCAM, maintaining its scalability and completeness while significantly improving solution quality.
 Empirical results demonstrate that LG reduces flowtime by up to 38% over baseline LaCAM and outperforms state-of-the-art anytime solvers such as LaCAM3 and LNS2, all while preserving real-time responsiveness for up to 1,000 agents.
 
-<table> 
+<!-- <table> 
   <tr> 
     <td>
       <img alt="Lacam" src="media/lacam.gif" width="100%"/>
@@ -21,29 +21,22 @@ Empirical results demonstrate that LG reduces flowtime by up to 38% over baselin
       <img alt="LG Lacam" src="media/lg_lacam.gif" width="100%"/> 
     </td> 
   </tr>
-</table>
-
-<!-- <table>
-  <tr>
-    <td><img alt="10 drones flying amidst obstacles" src="media/10drones.gif" width="100%"/> </td>
-    <td>
-      <img alt="4 followers chasing a free target" src="media/follower.gif" width="50%"/>
-      <br>
-      <img alt="10 drones flying around pedestrian" src="media/lf.gif" width="50%"/>
-    </td>
-  </tr>
-</table>
-
-At the moment, LF can trigger its planner at upto 20Hz on a laptop CPU &mdash; this can be   
-✔️ **synchronous** (for all agents simultaneously),   
-✔️ **asynchronous** (for some agents, "lifelong"),   
-✔️ **periodic** (fixed-rate, MPC-like), or   
-✔️ **sporadic** (event-triggered, based on goal assignment, tracking performance, new obstacles etc).
-
-We demonstrate all these use-cases, deployed on teams of 5 [Cambridge Robomaster](https://proroklab.github.io/cambridge-robomaster) ground robots and up to 15 [Sanity](https://openreview.net/pdf?id=i5dKOANPZZ) aerial platforms, with 4 dynamic obstacles and up to 10 static obstacles.
-
-> [!NOTE]
-> Our implementation does not implicitly define "events" for triggering LF's planner. The API is exposed for such use-cases. -->
+</table> -->
+<table> 
+  <tr> 
+    <td align="center"> 
+      <img alt="LaCAM baseline" src="media/lacam.gif" width="96%"/> <p><b>LaCAM</b> — The baseline configuration-based MAPF solver.
+      </p>
+    </td> 
+    <td align="center"> 
+      <img alt="LG-LaCAM enhanced" src="media/lg_lacam.gif" width="100%"/> <p><b>LG-LaCAM</b> — LaCAM augmented with <i>local guidance</i>.
+      </p> 
+    </td> 
+  </tr> 
+</table> 
+<p align="center">
+  <i>Visualization of 400 agents navigating a multi-room environment.<br> LG-LaCAM visibly alleviates local congestion and accelerates overall flowtime compared to standard LaCAM.</i>
+</p>
 
 ## Code
 (in review)
