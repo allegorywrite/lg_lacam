@@ -1,6 +1,6 @@
 # LG: Local Guidance for Configuration-Based Multi-Agent Pathfinding
 
-[<img src="https://img.shields.io/badge/arxiv-2509.xxxxx-990000" alt="Arxiv">](https://arxiv.org/abs/2509.xxxxx)
+[<img src="https://img.shields.io/badge/arxiv-2510.19072-990000" alt="Arxiv">](https://arxiv.org/abs/2510.19072)
 
 LG is an extension to [LaCAM](https://github.com/kei18/lacam3), introducing local guidance — a mechanism that supplies each agent with spatiotemporal hints during multi-agent pathfinding (MAPF).
 While global guidance provides coarse, static information about congestion mitigation, local guidance dynamically constructs agent-wise short-horizon plans to better handle local bottlenecks and congestion in real-time.
@@ -48,7 +48,7 @@ If you find this work to be useful in your research, please consider citing:
 @article{arita2025local,
   title={Local Guidance for Configuration-Based Multi-Agent Pathfinding},
   author={Arita, Tomoki and Okumura, Keisuke},
-  journal={arXiv preprint arXiv:2509.xxxxx},
+  journal={arXiv preprint arXiv:2510.19072},
   year={2025}
 }
 ```
