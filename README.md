@@ -73,7 +73,7 @@ build/main --help
 
 ## Visualizer
 
-This repository is compatible with [kei18@mapf-visualizer](https://github.com/kei18/mapf-visualizer).
+This repository is compatible with [allegorywrite@mapf-visualizer](https://github.com/allegorywrite/mapf-visualizer).
 For example,
 
 ```sh
