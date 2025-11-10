@@ -19,21 +19,18 @@ float LocalGuide::GLOBAL_GUIDE_SECOND_ORDER = 1e-9;
 bool LocalGuide::ENABLE_COLLISION_SORT = false;
 bool LocalGuide::ENABLE_K_STEP_UPDATE = false;
 int LocalGuide::K_STEP_INTERVAL = 3;
-bool LocalGuide::ENABLE_PRUNING = false;
-float LocalGuide::PRUNING_RATE = 1.0;
 
 // Functions for coordinate transformation
 inline int get_x(int k, const Graph* G) { return k % G->width; }
 inline int get_y(int k, const Graph* G) { return k / G->width; }
 
 LocalGuide::LocalGuide(const Instance* _ins, DistTable* _D, int seed,
-                       GlobalGuide* gg, bool _use_sipp)
+                       GlobalGuide* gg)
     : ins(_ins),
       MT(std::mt19937(seed)),
       N(ins->N),
       V_size(ins->G->size()),
       D(_D),
-      use_sipp_(_use_sipp),
       CT(ins, true),
       guide_paths(N, Path(WINDOW, nullptr)),
       guide_paths_history(),
@@ -161,38 +158,7 @@ void LocalGuide::construct(const Config& Q_from, const std::vector<int>& order)
   thread_local std::vector<std::pair<int, int> > CLOSED_idx;  // Changed to thread-local variable
 
   auto update_guide_path = [&](const int i) {
-    // if (use_sipp_) {
-    //   if (USE_SOFT_SIPP) {
-    //     guide_paths[i] = sipps_window(i, Q_from[i], ins->goals[i], D, &CT, WINDOWS[i], nullptr);
-    //   } else {
-    //     guide_paths[i] = sipp_window(i, Q_from[i], ins->goals[i], D, &CT, WINDOWS[i], nullptr);
-    //   }
-
-    //   if (guide_paths[i].empty()) {
-    //     if (Q_from[i] == ins->goals[i]) {
-    //       guide_paths[i] = Path(WINDOWS[i], ins->goals[i]);
-    //       cached_collision_costs[i] = 0.0f; 
-    //     } else {
-    //       guide_paths[i] = Path(WINDOWS[i], Q_from[i]);
-    //       cached_collision_costs[i] = 0.0f; 
-    //     }
-    //   } else {
-    //     {
-    //       float total_collision_cost = 0;
-    //       for (int t = 0; t < WINDOWS[i] - 1; ++t) {
-    //         if (guide_paths[i][t] != nullptr && guide_paths[i][t+1] != nullptr) {
-    //           auto collision = CT.getCollisionCost(guide_paths[i][t], guide_paths[i][t+1], t);
-    //           if (collision >= 1) {
-    //             total_collision_cost += COLLISION_COST + collision * COLLISION_COST_ORDER;
-    //           }
-    //         }
-    //       }
-    //       cached_collision_costs[i] = total_collision_cost;
-    //     }
-    //   }
-    // } else {
-
-    // Use space-time A* (original implementation)
+    // Use space-time A* 
     // special case
     if (Q_from[i] == ins->goals[i]) {
       for (auto t = 0; t < WINDOW; ++t) guide_paths[i][t] = Q_from[i];
@@ -247,16 +213,7 @@ void LocalGuide::construct(const Config& Q_from, const std::vector<int>& order)
       std::shuffle(C.begin(), C.end(), MT);
       for (auto&& v : C) {
         const auto t = n->when + 1;
-        if (CLOSED[t][v->id] != nullptr) continue;
-
-        if(ENABLE_PRUNING){
-          const int dist_to_goal = D->get(i, v);
-          const int dist_from_start = D->get(i, Q_from[i]);
-          if (dist_from_start > 0 && (n->when + 1 + dist_to_goal) - dist_from_start > WINDOW * PRUNING_RATE) {
-            continue;
-          }
-        }
-        
+        if (CLOSED[t][v->id] != nullptr) continue;        
         auto n_new = get_node(i, v, n);
         OPEN.push(n_new);
       }
