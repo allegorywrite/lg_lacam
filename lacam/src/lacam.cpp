@@ -177,7 +177,8 @@ Solution LaCAM::solve()
 
   // backtrack
   Solution solution;
-  std::vector<std::vector<Path>> solution_local_guide_paths;  // ソリューションに対応するLocalGuideの履歴
+  std::vector<std::vector<Path>>
+      solution_local_guide_paths;  // ソリューションに対応するLocalGuideの履歴
   {
     auto H = H_goal;
     while (H != nullptr) {
@@ -188,11 +189,13 @@ Solution LaCAM::solve()
       H = H->parent;
     }
     std::reverse(solution.begin(), solution.end());
-    std::reverse(solution_local_guide_paths.begin(), solution_local_guide_paths.end());
-    
+    std::reverse(solution_local_guide_paths.begin(),
+                 solution_local_guide_paths.end());
+
     if (!solution_local_guide_paths.empty()) {
       local_guide.reconstruct_solution_paths(solution_local_guide_paths);
-      solver_info(2, "reconstructed LocalGuide solution paths with ", solution_local_guide_paths.size(), " steps");
+      solver_info(2, "reconstructed LocalGuide solution paths with ",
+                  solution_local_guide_paths.size(), " steps");
     }
   }
 
