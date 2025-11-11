@@ -1,0 +1,64 @@
+# Created by https://www.toptal.com/developers/gitignore/api/c++
+# Edit at https://www.toptal.com/developers/gitignore?templates=c++
+
+### C++ ###
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# End of https://www.toptal.com/developers/gitignore/api/c++
+**/.DS_Store
+# **/build/
+**/build*/
+Manifest.toml
+map
+scen
+**/local/
+.clangd
+
+.venv
+results
+.clinerules
+*experiment_summary.csv
+assets/asset_for_benchmark
+anydocgen
+benchmark/individual_plots*
+benchmark/benchmark_results
+benchmark/fig
+benchmark/third_party
+benchmark/backup
+heatmap/
+random-32-32-20/
+*/.claude
+.claude
+venv
+__pycache__
