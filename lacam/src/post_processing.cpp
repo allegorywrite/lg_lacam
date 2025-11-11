@@ -78,9 +78,9 @@ static const std::regex r_map_name = std::regex(R"(.+/(.+))");
 
 void make_log(const Instance &ins, const Solution &solution,
               const std::string &output_name, const double comp_time_ms,
-              const std::string &map_name, const int seed,
-              const bool log_short, const LocalGuide* local_guide,
-              const double comp_time_init_ms, const Solution& solution_init)
+              const std::string &map_name, const int seed, const bool log_short,
+              const LocalGuide *local_guide, const double comp_time_init_ms,
+              const Solution &solution_init)
 {
   // map name
   std::smatch results;
@@ -136,18 +136,18 @@ void make_log(const Instance &ins, const Solution &solution,
     log << "\n";
   }
 
-  if (LocalGuide::ON && local_guide != nullptr) {
+  if (LocalGuide::ON && local_guide != nullptr && LocalGuide::SAVE) {
     log << "local_guidance=\n";
     log << "history_size=" << local_guide->get_history_size() << "\n";
 
     for (int step = 0; step < local_guide->get_history_size(); ++step) {
-      const auto& paths = local_guide->get_paths_at_step(step);
+      const auto &paths = local_guide->get_paths_at_step(step);
       log << "step" << step << ":\n";
       for (size_t i = 0; i < ins.N; ++i) {
         log << "agent" << i << ":";
         for (size_t t = 0; t < paths[i].size(); ++t) {
           if (paths[i][t] != nullptr) {
-            log << "(" << get_x(paths[i][t]->index) << "," 
+            log << "(" << get_x(paths[i][t]->index) << ","
                 << get_y(paths[i][t]->index) << "),";
           }
         }

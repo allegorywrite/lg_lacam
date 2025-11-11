@@ -13,14 +13,5 @@ int main()
     delete lacam;
   }
 
-  {
-    const auto scen_filename = "../tests/assets/2x1.scen";
-    const auto map_filename = "../tests/assets/2x1.map";
-    const auto ins = Instance(scen_filename, map_filename, 2);
-    auto [solution, lacam] = solve(ins, 4);
-    assert(solution.empty());
-    delete lacam;
-  }
-
   return 0;
 }

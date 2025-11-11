@@ -56,17 +56,25 @@ int main(int argc, char *argv[])
       .scan<'g', float>()
       .default_value(1e-9f);
   program.add_argument("--lg_collision_sort")
-      .help("enable collision cost sorting for agent processing (high collision cost agents first)")
+      .help(
+          "enable collision cost sorting for agent processing (high collision "
+          "cost agents first)")
       .default_value(false)
       .implicit_value(true);
   program.add_argument("--lg_k_step_update")
-      .help("enable k-step local guidance update (update guide every k steps instead of every step)")
+      .help(
+          "enable k-step local guidance update (update guide every k steps "
+          "instead of every step)")
       .default_value(false)
       .implicit_value(true);
   program.add_argument("--lg_k_step_interval")
       .help("k-step update interval (number of steps between guide updates)")
       .scan<'d', int>()
       .default_value(3);
+  program.add_argument("--lg_save")
+      .default_value(false)
+      .implicit_value(true)
+      .help("save local guidance paths for visualization");
 
   program.add_argument("--gg_margin").scan<'d', int>().default_value(10);
   program.add_argument("--gg").default_value(false).implicit_value(true);
@@ -99,17 +107,21 @@ int main(int argc, char *argv[])
 
   // local guide
   LocalGuide::ON = program.get<bool>("lg");
-//   LocalGuide::WINDOWS.resize(ins.N, program.get<int>("lg_window"));
+  //   LocalGuide::WINDOWS.resize(ins.N, program.get<int>("lg_window"));
   LocalGuide::WINDOW = program.get<int>("lg_window");
   LocalGuide::NUM_REFINE = program.get<int>("lg_num_refine");
 
   LocalGuide::COLLISION_COST = program.get<float>("lg_collision_cost");
-  LocalGuide::COLLISION_COST_ORDER = program.get<float>("lg_collision_cost_order");
-  LocalGuide::GLOBAL_GUIDE_FIRST_ORDER = program.get<float>("lg_global_guide_first_order");
-  LocalGuide::GLOBAL_GUIDE_SECOND_ORDER = program.get<float>("lg_global_guide_second_order");
+  LocalGuide::COLLISION_COST_ORDER =
+      program.get<float>("lg_collision_cost_order");
+  LocalGuide::GLOBAL_GUIDE_FIRST_ORDER =
+      program.get<float>("lg_global_guide_first_order");
+  LocalGuide::GLOBAL_GUIDE_SECOND_ORDER =
+      program.get<float>("lg_global_guide_second_order");
   LocalGuide::ENABLE_COLLISION_SORT = program.get<bool>("lg_collision_sort");
   LocalGuide::ENABLE_K_STEP_UPDATE = program.get<bool>("lg_k_step_update");
   LocalGuide::K_STEP_INTERVAL = program.get<int>("lg_k_step_interval");
+  LocalGuide::SAVE = program.get<bool>("lg_save");
 
   // global guide
   GlobalGuide::ON = program.get<bool>("gg");
@@ -151,8 +163,9 @@ int main(int argc, char *argv[])
   // Only pass comp_time_init_ms if LNS was used
   const auto comp_time_init_to_log = LNS::ON ? comp_time_init_ms : -1.0;
   const auto empty_solution = Solution();
-  const auto& solution_init_to_log = LNS::ON ? solution_init : empty_solution;
-  make_log(ins, solution, output_name, comp_time_ms, map_name, seed, log_short, &lacam->local_guide, comp_time_init_to_log, solution_init_to_log);
+  const auto &solution_init_to_log = LNS::ON ? solution_init : empty_solution;
+  make_log(ins, solution, output_name, comp_time_ms, map_name, seed, log_short,
+           &lacam->local_guide, comp_time_init_to_log, solution_init_to_log);
   delete lacam;
   return 0;
 }
